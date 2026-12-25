@@ -490,7 +490,7 @@ try{sessionStorage.setItem('apt-last',JSON.stringify({fp,t:Date.now()}))}catch(e
 $('nums').innerHTML=list.map(rows).join('');$('fit').innerHTML=list.map(p=>max>=p.dp?`${p.n}: your budget band covers the monthly down payment of ${php(p.dp)}.`:`${p.n}: your budget band is below the monthly down payment of ${php(p.dp)}. Message us and we will look at options.`).join('<br>');
 lastMsg=`Hi Ascend Prime Properties, I'm ${name}. My number is ${phone}. I am interested in ${sel}. Monthly down payment budget: ${band}. Planning to buy: ${$('wh').value.toLowerCase()}. Site visit: ${visit.toLowerCase()}. Please send availability and the latest computation.`;
 $('msg').textContent=lastMsg;$('fm').hidden=true;$('out').classList.add('open');
-showStatus('ok','Thank you, '+name.split(' ')[0]+'. Your inquiry was received.','Our team has your details and will contact you on '+phone+' or '+email+'. Your key numbers are below.',alts)};
+showStatus('ok','Thank you, '+name.split(' ')[0]+'. Your inquiry was received.','We are emailing your computation to '+email+'. It should arrive in a few minutes. If you do not see it, please check Spam and tap “Not spam”. Our team will also contact you on '+phone+'. Your key numbers are below.',alts)};
 $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(lastMsg);$('ok').textContent='Copied. Paste it in the Messenger chat.'}catch(e){$('ok').textContent='Select the message above and copy it.'}};
 $('again').onclick=()=>{$('fm').reset();$('fm').hidden=false;$('out').classList.remove('open');$('status').hidden=true;document.getElementById('computation').scrollIntoView({behavior:calm?'auto':'smooth'})};
 </script><script>(function(){var a=document.getElementById('ask'),b=document.getElementById('askb');if(!a||!b)return;
