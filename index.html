@@ -259,6 +259,9 @@ body{padding-bottom:84px}
 .tag{background:linear-gradient(135deg,hsl(212 100% 56.0%) 0%,hsl(213 100% 55.7%) 14%,hsl(215 99% 54.8%) 29%,hsl(218 98% 53.6%) 43%,hsl(220 96% 52.4%) 57%,hsl(223 95% 51.2%) 71%,hsl(225 94% 50.3%) 86%,hsl(226 94% 50.0%) 100%);color:#fff;font-weight:500;box-shadow:inset 0 1px 0 hsl(0 0% 100% / .4),0 8px 18px -10px hsl(214 100% 55% / .7)}
 :root[data-theme=dark] .tag,.band .tag,.noir .tag{background:linear-gradient(135deg,hsl(212 100% 56.0%) 0%,hsl(213 100% 55.7%) 14%,hsl(215 99% 54.8%) 29%,hsl(218 98% 53.6%) 43%,hsl(220 96% 52.4%) 57%,hsl(223 95% 51.2%) 71%,hsl(225 94% 50.3%) 86%,hsl(226 94% 50.0%) 100%);color:#fff}
 .tag.g,:root[data-theme=dark] .tag.g,.band .tag.g,.noir .tag.g{background:linear-gradient(135deg,hsl(134 64% 62.0%) 0%,hsl(134 64% 61.3%) 14%,hsl(135 64% 59.6%) 29%,hsl(136 63% 57.3%) 43%,hsl(138 63% 54.7%) 57%,hsl(139 62% 52.4%) 71%,hsl(140 62% 50.7%) 86%,hsl(140 62% 50.0%) 100%);color:hsl(150 85% 10%);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .5),0 8px 18px -10px hsl(140 62% 45% / .6)}
+/* floating menu slides away on the way down */
+nav{transition:transform .3s ease}nav.away{transform:translate(-50%,calc(-100% - 40px - env(safe-area-inset-top,0px)))}
+@media (prefers-reduced-motion:reduce){nav{transition:none}}
 </style></head>
 <body>
 <script>(function(){var s=null;try{s=localStorage.getItem("apt-theme")}catch(e){}document.documentElement.dataset.theme=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
@@ -402,4 +405,13 @@ function set(o){a.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'t
 b.addEventListener('click',function(e){e.stopPropagation();set(!a.classList.contains('open'))});
 document.addEventListener('click',function(e){if(!a.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&a.classList.contains('open')){set(false);b.focus()}});
-})();</script></body></html>
+})();</script><script>
+/* top bar: hides while moving down the page, comes back the moment the visitor scrolls up */
+(function(){const bar=document.querySelector('nav'),menu=document.getElementById('menu');let last=scrollY,turn=last,down=false;
+const show=()=>bar.classList.remove('away');
+addEventListener('scroll',()=>{const y=Math.min(Math.max(scrollY,0),document.documentElement.scrollHeight-innerHeight);if(y===last)return;
+if((y>last)!==down){down=y>last;turn=last}last=y;
+if(y<80||menu.classList.contains('open'))show();else if(down&&y-turn>10)bar.classList.add('away');else if(!down&&turn-y>4)show()},{passive:true});
+bar.addEventListener('focusin',show)})();
+</script>
+</body></html>
